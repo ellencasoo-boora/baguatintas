@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FSolares · Calendário Editorial Junho 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--yellow:#F5C800;--black:#0A0A0A;--dark:#111111;--dark2:#1A1A1A;--dark3:#222222;--gray:#888888;--gray-light:#CCCCCC;--white:#FFFFFF;--radius:10px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.5;min-height:100vh;}
+.header{background:var(--dark);border-bottom:1px solid #222;padding:28px 40px 24px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
+.header-left{display:flex;align-items:center;gap:16px;}
+.logo-circle{width:52px;height:52px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--black);flex-shrink:0;}
+.brand-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;color:var(--white);line-height:1;}
+.brand-sub{font-size:11px;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px;}
+.month-label{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--yellow);letter-spacing:3px;line-height:1;}
+.month-sub{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:2px;text-align:right;}
+.stats-bar{background:var(--dark2);border-bottom:1px solid #222;padding:16px 40px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;gap:2px;}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--yellow);line-height:1;}
+.stat-label{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1.2px;}
+.stat-divider{width:1px;height:36px;background:#333;}
+.status-row{display:flex;gap:10px;align-items:center;margin-left:auto;flex-wrap:wrap;}
+.badge{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:500;}
+.badge-pending{background:#2A2500;color:var(--yellow);border:1px solid #4A3F00;}
+.badge-approved{background:#0A2A0A;color:#4CAF50;border:1px solid #1A4A1A;}
+.badge-reproved{background:#2A0A0A;color:#FF5555;border:1px solid #4A1A1A;}
+.badge-dot{width:6px;height:6px;border-radius:50%;}
+.dot-yellow{background:var(--yellow);}
+.dot-green{background:#4CAF50;}
+.dot-red{background:#FF5555;}
+.tabs{background:var(--dark);border-bottom:1px solid #222;padding:0 40px;display:flex;}
+.tab{padding:14px 20px;font-size:11px;font-weight:500;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;letter-spacing:1px;text-transform:uppercase;}
+.tab:hover{color:var(--white);}
+.tab.active{color:var(--yellow);border-bottom-color:var(--yellow);}
+.main{padding:32px 40px;max-width:1200px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.legend{display:flex;gap:20px;align-items:center;margin-bottom:28px;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:8px;}
+.legend-dot{width:10px;height:10px;border-radius:3px;}
+.legend-label{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:32px;}
+.cal-header{text-align:center;font-size:10px;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:1.5px;padding:8px 0;}
+.cal-day{background:var(--dark2);border:1px solid #222;border-radius:var(--radius);padding:10px 8px;min-height:80px;display:flex;flex-direction:column;gap:5px;}
+.cal-day.empty{background:transparent;border-color:transparent;}
+.cal-day.has-content{background:var(--dark3);}
+.cal-day.disabled{opacity:0.3;}
+.day-num{font-size:13px;font-weight:600;color:var(--gray);line-height:1;}
+.cal-day.has-content .day-num{color:var(--white);}
+.cal-pill{font-size:9px;font-weight:600;padding:3px 6px;border-radius:4px;line-height:1.3;}
+.pill-reel{background:#1A0F00;color:#FF9A1A;border:1px solid #3A2000;}
+.pill-carousel{background:#001A0F;color:#1AE87A;border:1px solid #003020;}
+.pill-static{background:#00101A;color:#1AC8E8;border:1px solid #002030;}
+.pill-video{background:#1A001A;color:#E81AE8;border:1px solid #300030;}
+.rhythm-note{background:var(--dark2);border:1px solid #2A2500;border-left:3px solid var(--yellow);border-radius:var(--radius);padding:14px 18px;margin-bottom:24px;font-size:12px;color:var(--gray-light);line-height:1.6;}
+.rhythm-note strong{color:var(--yellow);}
+.week-group{margin-bottom:32px;}
+.week-label{font-size:10px;font-weight:600;color:var(--yellow);text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.week-label::after{content:'';flex:1;height:1px;background:#1E1A00;}
+.content-card{background:var(--dark2);border:1px solid #2A2A2A;border-radius:var(--radius);padding:18px 20px;margin-bottom:10px;display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start;}
+.content-card.approved-card{border-color:#1A4A1A;}
+.content-card.reproved-card{border-color:#4A1A1A;}
+.card-date-block{display:flex;flex-direction:column;align-items:center;background:var(--dark3);border-radius:8px;padding:8px 6px;border:1px solid #2E2E2E;}
+.card-day{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--yellow);line-height:1;}
+.card-month{font-size:9px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+.card-weekday{font-size:9px;color:var(--gray-light);text-transform:uppercase;}
+.card-type-badge{display:inline-flex;align-items:center;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:8px;}
+.card-title{font-size:15px;font-weight:600;color:var(--white);margin-bottom:6px;line-height:1.3;}
+.card-desc{font-size:12px;color:var(--gray);line-height:1.5;}
+.card-legenda{font-size:11px;color:#aaa;line-height:1.6;margin-top:10px;padding:10px 12px;background:#161616;border-left:2px solid var(--yellow);border-radius:0 6px 6px 0;}
+.card-legenda-label{font-size:9px;color:var(--yellow);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:4px;}
+.card-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.card-tag{font-size:10px;color:var(--gray);background:#1E1E1E;border:1px solid #2E2E2E;padding:2px 8px;border-radius:10px;}
+.card-status{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.status-chip{font-size:10px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+.status-pending{background:#2A2500;color:#F5C800;border:1px solid #4A3F00;}
+.status-approved{background:#0A2A0A;color:#4CAF50;border:1px solid #1A4A1A;}
+.status-reproved{background:#2A0A0A;color:#FF5555;border:1px solid #4A1A1A;}
+.content-num{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#333;}
+/* APROVAÇÃO */
+.approval-hero{background:var(--dark2);border:1px solid #2A2500;border-left:3px solid var(--yellow);border-radius:var(--radius);padding:24px 28px;margin-bottom:24px;display:flex;align-items:flex-start;gap:20px;}
+.approval-icon{font-size:36px;flex-shrink:0;}
+.approval-hero h2{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1.5px;color:var(--white);margin-bottom:6px;}
+.approval-hero p{font-size:12px;color:var(--gray);line-height:1.7;}
+.approval-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+.summary-item{background:var(--dark2);border:1px solid #2A2A2A;border-radius:var(--radius);padding:18px;text-align:center;}
+.summary-num{font-family:'Bebas Neue',sans-serif;font-size:40px;line-height:1;}
+.summary-label{font-size:10px;color:var(--gray);text-transform:uppercase;letter-spacing:1.2px;margin-top:2px;}
+.approval-card{background:var(--dark2);border:1px solid #2A2A2A;border-radius:var(--radius);padding:20px 24px;margin-bottom:12px;transition:border-color 0.2s;}
+.approval-card.approved{border-color:#1A4A1A;background:#0D1A0D;}
+.approval-card.reproved{border-color:#4A1A1A;background:#1A0D0D;}
+.approval-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:14px;}
+.approval-num{font-family:'Bebas Neue',sans-serif;font-size:36px;color:#333;line-height:1;min-width:36px;}
+.approval-info{flex:1;}
+.approval-title{font-size:15px;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:3px;}
+.approval-date{font-size:11px;color:var(--gray);}
+.approval-legenda-box{background:#111;border-left:3px solid var(--yellow);border-radius:0 6px 6px 0;padding:12px 14px;margin-bottom:16px;}
+.approval-legenda-label{font-size:9px;color:var(--yellow);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:5px;}
+.approval-legenda-text{font-size:13px;color:#ccc;line-height:1.7;}
+.approval-buttons{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;}
+.btn-approve{background:#0A2A0A;color:#4CAF50;border:1px solid #1A4A1A;padding:10px 24px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-approve:hover,.btn-approve.selected{background:#1A5A1A;border-color:#2A7A2A;}
+.btn-reprove{background:#2A0A0A;color:#FF5555;border:1px solid #4A1A1A;padding:10px 24px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;}
+.btn-reprove:hover,.btn-reprove.selected{background:#4A1A1A;border-color:#6A2A2A;}
+.comment-area{display:none;width:100%;margin-top:12px;}
+.comment-area.show{display:block;}
+.comment-area textarea{width:100%;background:#111;border:1px solid #333;border-radius:8px;padding:12px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.5;resize:vertical;min-height:80px;outline:none;}
+.comment-area textarea:focus{border-color:var(--yellow);}
+.comment-area textarea::placeholder{color:#444;}
+.btn-send{background:var(--yellow);color:var(--black);border:none;padding:9px 20px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;margin-top:8px;}
+.btn-send:hover{opacity:0.85;}
+.btn-send:disabled{opacity:0.4;cursor:not-allowed;}
+.feedback-msg{font-size:11px;margin-top:8px;padding:6px 10px;border-radius:6px;display:none;}
+.feedback-msg.show{display:block;}
+.feedback-ok{background:#0A2A0A;color:#4CAF50;border:1px solid #1A4A1A;}
+.feedback-err{background:#2A0A0A;color:#FF5555;border:1px solid #4A1A1A;}
+.comment-saved-display{margin-top:10px;background:#111;border-left:2px solid #FF5555;padding:10px 12px;border-radius:0 6px 6px 0;font-size:11px;color:#ccc;line-height:1.5;display:none;}
+.comment-saved-display.show{display:block;}
+.comment-saved-label{font-size:9px;color:#FF5555;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:4px;}
+.loading-overlay{text-align:center;padding:60px 20px;color:var(--gray);font-size:13px;}
+.loading-spinner{width:32px;height:32px;border:2px solid #333;border-top-color:var(--yellow);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="logo-circle">FS</div>
+    <div>
+      <div class="brand-name">FSOLARES</div>
+      <div class="brand-sub">Boora · Gestão Editorial</div>
+    </div>
+  </div>
+  <div style="text-align:right;">
+    <div class="month-label">JUNHO 2026</div>
+    <div class="month-sub">Calendário Editorial · Copa + Festa Junina</div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">11</div><div class="stat-label">Posts no feed</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">Carrosséis</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Posts estáticos</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Reels</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-num">1</div><div class="stat-label">Vídeo bônus</div></div>
+  <div class="status-row">
+    <div class="badge badge-pending"><div class="badge-dot dot-yellow"></div><span id="cnt-pending">--</span> pendentes</div>
+    <div class="badge badge-approved"><div class="badge-dot dot-green"></div><span id="cnt-approved">--</span> aprovados</div>
+    <div class="badge badge-reproved"><div class="badge-dot dot-red"></div><span id="cnt-reproved">--</span> reprovados</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('calendario',this)">📅 Calendário</div>
+  <div class="tab" onclick="switchTab('conteudos',this)">📋 Conteúdos</div>
+  <div class="tab" onclick="switchTab('aprovacao',this)">✅ Aprovação do Cliente</div>
+</div>
+
+<div class="main">
+
+  <!-- CALENDÁRIO -->
+  <div class="tab-panel active" id="tab-calendario">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#FF9A1A;"></div><span class="legend-label">Reel</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1AE87A;"></div><span class="legend-label">Carrossel</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1AC8E8;"></div><span class="legend-label">Post estático</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E81AE8;"></div><span class="legend-label">Vídeo</span></div>
+    </div>
+    <div class="calendar-grid">
+      <div class="cal-header">Dom</div><div class="cal-header">Seg</div><div class="cal-header">Ter</div><div class="cal-header">Qua</div><div class="cal-header">Qui</div><div class="cal-header">Sex</div><div class="cal-header">Sáb</div>
+      <div class="cal-day empty"></div>
+      <div class="cal-day disabled"><div class="day-num">1</div></div>
+      <div class="cal-day disabled"><div class="day-num">2</div></div>
+      <div class="cal-day disabled"><div class="day-num">3</div></div>
+      <div class="cal-day disabled"><div class="day-num">4</div></div>
+      <div class="cal-day disabled"><div class="day-num">5</div></div>
+      <div class="cal-day disabled"><div class="day-num">6</div></div>
+      <div class="cal-day has-content"><div class="day-num">7</div><div class="cal-pill pill-carousel">⚽ Placar Copa</div></div>
+      <div class="cal-day"><div class="day-num">8</div></div>
+      <div class="cal-day"><div class="day-num">9</div></div>
+      <div class="cal-day has-content"><div class="day-num">10</div><div class="cal-pill pill-static">📢 Pronunciamento</div></div>
+      <div class="cal-day"><div class="day-num">11</div></div>
+      <div class="cal-day"><div class="day-num">12</div></div>
+      <div class="cal-day has-content"><div class="day-num">13</div><div class="cal-pill pill-reel">🎬 Reel Instalaç.</div></div>
+      <div class="cal-day"><div class="day-num">14</div></div>
+      <div class="cal-day has-content"><div class="day-num">15</div><div class="cal-pill pill-carousel">💰 Solar é caro?</div></div>
+      <div class="cal-day"><div class="day-num">16</div></div>
+      <div class="cal-day"><div class="day-num">17</div></div>
+      <div class="cal-day has-content"><div class="day-num">18</div><div class="cal-pill pill-static">☀️ Instal. concluída</div></div>
+      <div class="cal-day"><div class="day-num">19</div></div>
+      <div class="cal-day has-content"><div class="day-num">20</div><div class="cal-pill pill-reel">🎬 3 Mitos Solar</div></div>
+      <div class="cal-day"><div class="day-num">21</div></div>
+      <div class="cal-day has-content"><div class="day-num">22</div><div class="cal-pill pill-carousel">🎉 Festa Junina</div></div>
+      <div class="cal-day"><div class="day-num">23</div></div>
+      <div class="cal-day"><div class="day-num">24</div></div>
+      <div class="cal-day has-content"><div class="day-num">25</div><div class="cal-pill pill-static">📸 Bastidor</div></div>
+      <div class="cal-day"><div class="day-num">26</div></div>
+      <div class="cal-day has-content"><div class="day-num">27</div><div class="cal-pill pill-carousel">🎨 Tirinha S. José</div></div>
+      <div class="cal-day"><div class="day-num">28</div></div>
+      <div class="cal-day has-content"><div class="day-num">29</div><div class="cal-pill pill-carousel">📊 Caso Real</div></div>
+      <div class="cal-day has-content"><div class="day-num">30</div><div class="cal-pill pill-video">🎥 Vídeo bônus</div></div>
+      <div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div>
+    </div>
+    <div class="rhythm-note">
+      🕐 <strong>Início: 07 de junho</strong> · 11 posts entre 07–30 jun · ~2 dias entre publicações · <strong>Segundas e sábados</strong> priorizados · Quintas para conversão · Gravações: <strong>quartas pela manhã</strong> · Pauta: <strong>domingos</strong>
+    </div>
+  </div>
+
+  <!-- CONTEÚDOS -->
+  <div class="tab-panel" id="tab-conteudos">
+    <div class="week-group">
+      <div class="week-label">Semana 1 · 07–13 jun · 3 posts</div>
+      <div class="content-card" id="cc-c01"><div class="card-date-block"><div class="card-day">07</div><div class="card-month">Jun</div><div class="card-weekday">Sáb</div></div><div class="card-body"><div class="card-type-badge pill-carousel">⬛ Carrossel · 3 dobras</div><div class="card-title">C01 · Conta de Luz 1 × 0 Seu Salário</div><div class="card-desc">Hook visual estilo placar de Copa. Dados reais: energia +9,15% vs salário +4,39%. Encerra com CTA de mudança de time.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Copa tem dois times. Na conta de luz, você escolhe em qual vai jogar. ⚡ Chama a gente no direct e faz a conta com a gente.</div><div class="card-tags"><div class="card-tag">⚽ Copa 2026</div><div class="card-tag">urgência</div><div class="card-tag">dado real</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c01">Pendente</div><div class="content-num">01</div></div></div>
+      <div class="content-card" id="cc-c07"><div class="card-date-block"><div class="card-day">10</div><div class="card-month">Jun</div><div class="card-weekday">Ter</div></div><div class="card-body"><div class="card-type-badge pill-static">🔷 Post estático</div><div class="card-title">C07 · Pronunciamento Oficial</div><div class="card-desc">Layout urgente. Fundo amarelo Fsolares, tarja preta. "A conta de energia vai continuar aumentando."</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>A energia elétrica não para de subir. Existe uma alternativa. A energia solar devolve previsibilidade ao orçamento. Quer saber se sua residência já compensa? Fale com a equipe Fsolares.</div><div class="card-tags"><div class="card-tag">autoridade</div><div class="card-tag">minimalista</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c07">Pendente</div><div class="content-num">07</div></div></div>
+      <div class="content-card" id="cc-c11"><div class="card-date-block"><div class="card-day">13</div><div class="card-month">Jun</div><div class="card-weekday">Sex</div></div><div class="card-body"><div class="card-type-badge pill-reel">🔶 Reel</div><div class="card-title">C11 · Quem Sobe no Seu Telhado?</div><div class="card-desc">Reel documentário da instalação real. Narração: "Você não está comprando placas. Está escolhendo quem sobe no seu telhado."</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Do zero ao sistema ligado. Esse é o trabalho que a Fsolares entrega. Profissional, limpo e garantido. Quer ver como fica na sua casa? Manda mensagem.</div><div class="card-tags"><div class="card-tag">vídeo real</div><div class="card-tag">confiança</div><div class="card-tag">drone</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c11">Pendente</div><div class="content-num">11</div></div></div>
+    </div>
+    <div class="week-group">
+      <div class="week-label">Semana 2 · 15–20 jun · 3 posts</div>
+      <div class="content-card" id="cc-c02"><div class="card-date-block"><div class="card-day">15</div><div class="card-month">Jun</div><div class="card-weekday">Seg</div></div><div class="card-body"><div class="card-type-badge pill-carousel">⬛ Carrossel · 3 dobras</div><div class="card-title">C02 · Energia Solar É Cara?</div><div class="card-desc">Desmonta a objeção de preço com lógica. "Comparada com o quê?" Sem solar você paga por 20 anos sem retorno.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Não é gasto. É troca. Você para de jogar dinheiro fora todo mês e começa a investir no seu imóvel. Quer simular? Manda direct.</div><div class="card-tags"><div class="card-tag">objeção preço</div><div class="card-tag">conversão</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c02">Pendente</div><div class="content-num">02</div></div></div>
+      <div class="content-card" id="cc-c08"><div class="card-date-block"><div class="card-day">18</div><div class="card-month">Jun</div><div class="card-weekday">Qui</div></div><div class="card-body"><div class="card-type-badge pill-static">🔷 Post estático</div><div class="card-title">C08 · Instalação Concluída</div><div class="card-desc">Foto real da residência finalizada. Painéis em destaque, céu azul. Visual documental e limpo.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Mais uma residência produzindo sua própria energia. Resultado real, cliente real. Quer o mesmo? Fala com a gente.</div><div class="card-tags"><div class="card-tag">prova social</div><div class="card-tag">foto real</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c08">Pendente</div><div class="content-num">08</div></div></div>
+      <div class="content-card" id="cc-r2"><div class="card-date-block"><div class="card-day">20</div><div class="card-month">Jun</div><div class="card-weekday">Sáb</div></div><div class="card-body"><div class="card-type-badge pill-reel">🔶 Reel</div><div class="card-title">R2 · Desmistificando — 3 Mitos do Solar</div><div class="card-desc">Fala direta para câmera, 45–60s. Três mitos desmontados com dado real.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Antes de decidir, descarta o mito. Energia solar é mais simples e acessível do que parece. Dúvida? Direct. 👇</div><div class="card-tags"><div class="card-tag">objeção</div><div class="card-tag">educação</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-r2">Pendente</div><div class="content-num">R2</div></div></div>
+    </div>
+    <div class="week-group">
+      <div class="week-label">Semana 3 · 22–27 jun · 3 posts</div>
+      <div class="content-card" id="cc-c03"><div class="card-date-block"><div class="card-day">22</div><div class="card-month">Jun</div><div class="card-weekday">Seg</div></div><div class="card-body"><div class="card-type-badge pill-carousel">⬛ Carrossel · 3 dobras</div><div class="card-title">C03 · Festa Junina Sem Medo da Conta</div><div class="card-desc">Gatilho cultural. Forno, chuveiro, iluminação — quem tem solar aproveita a festa, não a conta.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Julho chega com festa e com bandeira tarifária vermelha. Quem se preparou não sente no bolso. Quer entender como funciona? Manda um oi.</div><div class="card-tags"><div class="card-tag">🎉 Festa Junina</div><div class="card-tag">sazonalidade</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c03">Pendente</div><div class="content-num">03</div></div></div>
+      <div class="content-card" id="cc-c09"><div class="card-date-block"><div class="card-day">25</div><div class="card-month">Jun</div><div class="card-weekday">Qui</div></div><div class="card-body"><div class="card-type-badge pill-static">🔷 Post estático</div><div class="card-title">C09 · Bastidor da Instalação</div><div class="card-desc">Técnico Fsolares em ação. Close nas ferramentas, sem pose. Sensação de trabalho real.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Cada instalação é um projeto tratado com seriedade. Equipe própria, processo limpo, resultado garantido. Fsolares.</div><div class="card-tags"><div class="card-tag">bastidor</div><div class="card-tag">humanização</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c09">Pendente</div><div class="content-num">09</div></div></div>
+      <div class="content-card" id="cc-c06"><div class="card-date-block"><div class="card-day">27</div><div class="card-month">Jun</div><div class="card-weekday">Sáb</div></div><div class="card-body"><div class="card-type-badge pill-carousel">⬛ Carrossel · 3 dobras</div><div class="card-title">C06 · Tirinha — Seu José</div><div class="card-desc">Estilo tirinha. Seu José com conta crescendo todo mês. Virada: hoje o telhado trabalha por ele.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>O Seu José cansou de torcer pra conta vir baixa. Hoje ele não precisa mais torcer. ☀️ Menos conta. Mais tranquilidade.</div><div class="card-tags"><div class="card-tag">tirinha</div><div class="card-tag">humor</div><div class="card-tag">identificação</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c06">Pendente</div><div class="content-num">06</div></div></div>
+    </div>
+    <div class="week-group">
+      <div class="week-label">Semana 4 · 29–30 jun · 2 posts</div>
+      <div class="content-card" id="cc-c04"><div class="card-date-block"><div class="card-day">29</div><div class="card-month">Jun</div><div class="card-weekday">Seg</div></div><div class="card-body"><div class="card-type-badge pill-carousel">⬛ Carrossel · 3 dobras</div><div class="card-title">C04 · Caso Real de Economia</div><div class="card-desc">Resultado real. Antes: R$780/mês. Depois: economia drástica. "Isso não é sorte. É planejamento." ⚠️ Validar dados com cliente.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Resultado real, cliente real. Energia solar não é promessa — é matemática. Quer ver a conta do seu caso? Direct aberto.</div><div class="card-tags"><div class="card-tag">prova social</div><div class="card-tag">⚠️ validar dados</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-c04">Pendente</div><div class="content-num">04</div></div></div>
+      <div class="content-card" id="cc-bonus"><div class="card-date-block"><div class="card-day">30</div><div class="card-month">Jun</div><div class="card-weekday">Ter</div></div><div class="card-body"><div class="card-type-badge pill-video">🟣 Vídeo bônus</div><div class="card-title">BÔNUS · Vídeo de Instalação Real</div><div class="card-desc">60–90s documentário. Telhado vazio → equipe → instalação → sistema ligando → fachada + logo.</div><div class="card-legenda"><div class="card-legenda-label">📝 Legenda</div>Do zero ao sistema ligado. Esse é o trabalho que a Fsolares entrega. Quer o mesmo para sua casa ou empresa? Chama a gente.</div><div class="card-tags"><div class="card-tag">documentário</div><div class="card-tag">encerra o mês</div></div></div><div class="card-status"><div class="status-chip status-pending" id="chip-bonus">Pendente</div><div class="content-num">B</div></div></div>
+    </div>
+  </div>
+
+  <!-- APROVAÇÃO -->
+  <div class="tab-panel" id="tab-aprovacao">
+    <div class="approval-hero">
+      <div class="approval-icon">☀️</div>
+      <div>
+        <h2>APROVAÇÃO DE CONTEÚDO — JUNHO 2026</h2>
+        <p>Olá! Abaixo estão os conteúdos planejados para o mês de junho com a legenda exata que será publicada.<br>Para cada conteúdo, clique em <strong style="color:#4CAF50;">✓ Aprovar</strong> para confirmar ou <strong style="color:#FF5555;">✗ Reprovar</strong> e descreva o ajuste necessário.<br>Suas respostas são salvas automaticamente em tempo real.</p>
+      </div>
+    </div>
+    <div class="approval-summary">
+      <div class="summary-item"><div class="summary-num" id="sum-pending" style="color:var(--yellow);">--</div><div class="summary-label">Pendentes</div></div>
+      <div class="summary-item"><div class="summary-num" id="sum-approved" style="color:#4CAF50;">--</div><div class="summary-label">Aprovados</div></div>
+      <div class="summary-item"><div class="summary-num" id="sum-reproved" style="color:#FF5555;">--</div><div class="summary-label">Reprovados</div></div>
+    </div>
+    <div id="approval-loading" class="loading-overlay">
+      <div class="loading-spinner"></div>
+      Carregando conteúdos...
+    </div>
+    <div id="approval-list" style="display:none;"></div>
+  </div>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://jledwbxoqfqnoaxaqcsb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_tUwGrgpYsklIGvdga3zx6g_lYGa3xgr";
+const supabaseConfigured = SUPABASE_URL.startsWith('https://') && !SUPABASE_KEY.includes('COLE_SUA');
+const sb = supabaseConfigured ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+const CONTENTS = [
+  {id:'c01',num:'01',date:'07 Jun · Sáb',type:'Carrossel · 3 dobras',typeClass:'pill-carousel',title:'C01 · Conta de Luz 1 × 0 Seu Salário',legenda:'Copa tem dois times. Na conta de luz, você escolhe em qual vai jogar. ⚡ Chama a gente no direct e faz a conta com a gente.'},
+  {id:'c07',num:'07',date:'10 Jun · Ter',type:'Post estático',typeClass:'pill-static',title:'C07 · Pronunciamento Oficial',legenda:'A energia elétrica não para de subir. Existe uma alternativa. A energia solar devolve previsibilidade ao orçamento. Quer saber se sua residência já compensa? Fale com a equipe Fsolares.'},
+  {id:'c11',num:'11',date:'13 Jun · Sex',type:'Reel',typeClass:'pill-reel',title:'C11 · Quem Sobe no Seu Telhado?',legenda:'Do zero ao sistema ligado. Esse é o trabalho que a Fsolares entrega. Profissional, limpo e garantido. Quer ver como fica na sua casa? Manda mensagem.'},
+  {id:'c02',num:'02',date:'15 Jun · Seg',type:'Carrossel · 3 dobras',typeClass:'pill-carousel',title:'C02 · Energia Solar É Cara?',legenda:'Não é gasto. É troca. Você para de jogar dinheiro fora todo mês e começa a investir no seu imóvel. Quer simular? Manda direct.'},
+  {id:'c08',num:'08',date:'18 Jun · Qui',type:'Post estático',typeClass:'pill-static',title:'C08 · Instalação Concluída',legenda:'Mais uma residência produzindo sua própria energia. Resultado real, cliente real. Quer o mesmo? Fala com a gente.'},
+  {id:'r2',num:'R2',date:'20 Jun · Sáb',type:'Reel',typeClass:'pill-reel',title:'R2 · Desmistificando — 3 Mitos do Solar',legenda:'Antes de decidir, descarta o mito. Energia solar é mais simples e acessível do que parece. Dúvida? Direct. 👇'},
+  {id:'c03',num:'03',date:'22 Jun · Seg',type:'Carrossel · 3 dobras',typeClass:'pill-carousel',title:'C03 · Festa Junina Sem Medo da Conta',legenda:'Julho chega com festa e com bandeira tarifária vermelha. Quem se preparou não sente no bolso. Quer entender como funciona? Manda um oi.'},
+  {id:'c09',num:'09',date:'25 Jun · Qui',type:'Post estático',typeClass:'pill-static',title:'C09 · Bastidor da Instalação',legenda:'Cada instalação é um projeto tratado com seriedade. Equipe própria, processo limpo, resultado garantido. Fsolares.'},
+  {id:'c06',num:'06',date:'27 Jun · Sáb',type:'Carrossel · 3 dobras',typeClass:'pill-carousel',title:'C06 · Tirinha — Seu José',legenda:'O Seu José cansou de torcer pra conta vir baixa. Hoje ele não precisa mais torcer. ☀️ Menos conta. Mais tranquilidade.'},
+  {id:'c04',num:'04',date:'29 Jun · Seg',type:'Carrossel · 3 dobras',typeClass:'pill-carousel',title:'C04 · Caso Real de Economia',legenda:'Resultado real, cliente real. Energia solar não é promessa — é matemática. Quer ver a conta do seu caso? Direct aberto.'},
+  {id:'bonus',num:'B',date:'30 Jun · Ter',type:'Vídeo bônus',typeClass:'pill-video',title:'BÔNUS · Vídeo de Instalação Real',legenda:'Do zero ao sistema ligado. Esse é o trabalho que a Fsolares entrega. Quer o mesmo para sua casa ou empresa? Chama a gente.'}
+];
+
+let dbData = {};
+
+async function loadFromSupabase() {
+  if (!supabaseConfigured) {
+    console.warn('Configure SUPABASE_URL e SUPABASE_KEY para salvar aprovacoes.');
+    renderApprovalList();
+    updateCounters();
+    syncChips();
+    document.getElementById('approval-loading').style.display = 'none';
+    document.getElementById('approval-list').style.display = 'block';
+    return;
+  }
+  try {
+    const {data,error} = await sb.from('aprovacoes').select('*');
+    if (error) throw error;
+    dbData = {};
+    (data||[]).forEach(r => { dbData[r.conteudo_id] = r; });
+  } catch(e) { console.error('Erro ao carregar:', e); }
+  renderApprovalList();
+  updateCounters();
+  syncChips();
+  document.getElementById('approval-loading').style.display = 'none';
+  document.getElementById('approval-list').style.display = 'block';
+}
+
+async function saveToSupabase(id, status, comentario) {
+  if (!supabaseConfigured) {
+    alert('Antes de salvar, configure SUPABASE_URL e SUPABASE_KEY no arquivo index.html.');
+    return false;
+  }
+  const c = CONTENTS.find(x => x.id === id);
+  const existing = dbData[id];
+  try {
+    let result;
+    if (existing) {
+      result = await sb.from('aprovacoes').update({status, comentario, criado_em: new Date().toISOString()}).eq('conteudo_id', id).select();
+    } else {
+      result = await sb.from('aprovacoes').insert({conteudo_id: id, conteudo_titulo: c.title, status, comentario}).select();
+    }
+    if (result.error) throw result.error;
+    dbData[id] = (result.data||[])[0] || {conteudo_id:id, status, comentario};
+    return true;
+  } catch(e) { console.error('Erro ao salvar:', e); return false; }
+}
+
+function renderApprovalList() {
+  const list = document.getElementById('approval-list');
+  list.innerHTML = '';
+  CONTENTS.forEach(c => {
+    const rec = dbData[c.id];
+    const status = rec ? rec.status : 'pending';
+    const comentario = rec ? (rec.comentario||'') : '';
+    const cardClass = status === 'approved' ? 'approved' : status === 'reproved' ? 'reproved' : '';
+    list.innerHTML += `<div class="approval-card ${cardClass}" id="acard-${c.id}">
+      <div class="approval-header">
+        <div class="approval-num">${c.num}</div>
+        <div class="approval-info">
+          <div class="card-type-badge ${c.typeClass}" style="margin-bottom:6px;">${c.type}</div>
+          <div class="approval-title">${c.title}</div>
+          <div class="approval-date">📅 ${c.date}</div>
+        </div>
+      </div>
+      <div class="approval-legenda-box">
+        <div class="approval-legenda-label">📝 Legenda que será publicada</div>
+        <div class="approval-legenda-text">${c.legenda}</div>
+      </div>
+      <div class="approval-buttons">
+        <button class="btn-approve ${status==='approved'?'selected':''}" onclick="setStatus('${c.id}','approved')">✓ Aprovar</button>
+        <button class="btn-reprove ${status==='reproved'?'selected':''}" onclick="setStatus('${c.id}','reproved')">✗ Reprovar</button>
+      </div>
+      <div class="comment-area ${status==='reproved'?'show':''}" id="comment-area-${c.id}">
+        <textarea id="textarea-${c.id}" placeholder="Descreva o ajuste necessário (obrigatório para reprovar)...">${comentario}</textarea>
+        <button class="btn-send" onclick="saveComment('${c.id}')" id="btn-send-${c.id}">Salvar comentário</button>
+        <div class="feedback-msg" id="feedback-${c.id}"></div>
+      </div>
+      ${comentario && status==='reproved' ? `<div class="comment-saved-display show"><div class="comment-saved-label">💬 Ajuste solicitado</div>${comentario}</div>` : ''}
+    </div>`;
+  });
+}
+
+async function setStatus(id, status) {
+  const card = document.getElementById('acard-'+id);
+  card.querySelector('.btn-approve').className = 'btn-approve' + (status==='approved'?' selected':'');
+  card.querySelector('.btn-reprove').className = 'btn-reprove' + (status==='reproved'?' selected':'');
+  card.className = 'approval-card ' + (status==='approved'?'approved':status==='reproved'?'reproved':'');
+  const area = document.getElementById('comment-area-'+id);
+  if (status==='reproved') area.classList.add('show');
+  else area.classList.remove('show');
+  if (status === 'approved') {
+    const ok = await saveToSupabase(id, status, '');
+    showFeedback(id, ok, 'Aprovado e salvo!', 'Erro ao salvar. Tente novamente.');
+  }
+  updateCounters();
+  syncChips();
+}
+
+async function saveComment(id) {
+  const txt = document.getElementById('textarea-'+id).value.trim();
+  if (!txt) { showFeedback(id, false, '', 'Descreva o ajuste necessário antes de salvar.'); return; }
+  const btn = document.getElementById('btn-send-'+id);
+  btn.disabled = true; btn.textContent = 'Salvando...';
+  const ok = await saveToSupabase(id, 'reproved', txt);
+  btn.disabled = false; btn.textContent = 'Salvar comentário';
+  showFeedback(id, ok, 'Comentário salvo com sucesso!', 'Erro ao salvar. Tente novamente.');
+  if (ok) updateCounters();
+}
+
+function showFeedback(id, ok, msgOk, msgErr) {
+  const el = document.getElementById('feedback-'+id);
+  if (!el) return;
+  el.className = 'feedback-msg show ' + (ok ? 'feedback-ok' : 'feedback-err');
+  el.textContent = ok ? msgOk : msgErr;
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+function updateCounters() {
+  let pending=0, approved=0, reproved=0;
+  CONTENTS.forEach(c => {
+    const s = dbData[c.id] ? dbData[c.id].status : 'pending';
+    if(s==='approved') approved++;
+    else if(s==='reproved') reproved++;
+    else pending++;
+  });
+  ['pending','approved','reproved'].forEach(k => {
+    const val = k==='pending'?pending:k==='approved'?approved:reproved;
+    document.getElementById('cnt-'+k).textContent = val;
+    document.getElementById('sum-'+k).textContent = val;
+  });
+}
+
+function syncChips() {
+  CONTENTS.forEach(c => {
+    const chip = document.getElementById('chip-'+c.id);
+    const cc = document.getElementById('cc-'+c.id);
+    if (!chip) return;
+    const s = dbData[c.id] ? dbData[c.id].status : 'pending';
+    if (s==='approved') { chip.className='status-chip status-approved'; chip.textContent='✓ Aprovado'; if(cc) cc.className='content-card approved-card'; }
+    else if (s==='reproved') { chip.className='status-chip status-reproved'; chip.textContent='✗ Reprovado'; if(cc) cc.className='content-card reproved-card'; }
+    else { chip.className='status-chip status-pending'; chip.textContent='Pendente'; if(cc) cc.className='content-card'; }
+  });
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+loadFromSupabase();
+
+if (supabaseConfigured) {
+  sb.channel('aprovacoes-realtime')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'aprovacoes' }, payload => {
+      const row = payload.new || payload.old;
+      if (!row || !row.conteudo_id) return;
+      if (payload.eventType === 'DELETE') delete dbData[row.conteudo_id];
+      else dbData[row.conteudo_id] = row;
+      renderApprovalList();
+      updateCounters();
+      syncChips();
+    })
+    .subscribe();
+}
+</script>
+</body>
+</html>

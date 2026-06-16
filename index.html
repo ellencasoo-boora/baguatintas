@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baguá Tintas | Painel Boora Digital</title>
+  <meta name="description" content="Painel exclusivo Baguá Tintas para acompanhar entregáveis, calendário de conteúdo e próximos passos da Boora Digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown-deep: #2b1a10;
+      --brown: #5a3a22;
+      --brown-soft: #9b7147;
+      --yellow: #f5c518;
+      --yellow-soft: #fff1b8;
+      --paper: #fffdf8;
+      --muted: #75685f;
+      --line: #eadfce;
+      --card: #ffffff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --info-bg: #dbeafe;
+      --info-text: #1e3a8a;
+      --danger: #b91c1c;
+      --shadow-soft: 0 14px 35px -22px rgba(43, 26, 16, .35);
+      --shadow-elegant: 0 28px 70px -32px rgba(43, 26, 16, .45);
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 3%, rgba(245, 197, 24, .16), transparent 26rem),
+        linear-gradient(180deg, #fffdf8 0%, #ffffff 36%, #fffaf0 100%);
+      color: var(--brown-deep);
+      font-family: Poppins, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(234, 223, 206, .9);
+      background: rgba(255, 255, 255, .86);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown));
+      box-shadow: var(--shadow-soft);
+      color: var(--yellow);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .brand-divider {
+      display: none;
+      width: 1px;
+      height: 32px;
+      background: var(--line);
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: rgba(90, 58, 34, .72);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .24em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      margin: 2px 0 0;
+      overflow: hidden;
+      color: var(--brown-deep);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .live-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(245, 197, 24, .72);
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      padding: 8px 12px;
+      color: var(--brown-deep);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--brown-deep);
+      animation: pulse 1.7s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .35; transform: scale(.86); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    main {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 90px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(234, 223, 206, .8);
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown));
+      box-shadow: var(--shadow-elegant);
+      color: #fff;
+      padding: clamp(32px, 7vw, 64px);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      background: rgba(245, 197, 24, .16);
+      filter: blur(12px);
+    }
+
+    .hero::before {
+      right: -92px;
+      top: -120px;
+    }
+
+    .hero::after {
+      left: -120px;
+      bottom: -160px;
+      opacity: .65;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 720px;
+      z-index: 1;
+    }
+
+    .welcome {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid rgba(255, 241, 184, .45);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--yellow-soft);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: 0;
+      line-height: 1.08;
+    }
+
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(34px, 8vw, 64px);
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 22px 0 0;
+      color: rgba(255, 255, 255, .82);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .accent {
+      color: var(--yellow);
+    }
+
+    section {
+      margin-top: 64px;
+    }
+
+    .section-heading {
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin-top: 8px;
+      color: var(--brown-deep);
+      font-size: clamp(30px, 5vw, 42px);
+      font-weight: 700;
+    }
+
+    .section-heading p:not(.eyebrow) {
+      max-width: 720px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      bottom: 20px;
+      left: 22px;
+      display: none;
+      width: 1px;
+      background: linear-gradient(var(--yellow), rgba(90, 58, 34, .22), transparent);
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .step-icon,
+    .access-icon,
+    .deliverable-icon,
+    .empty-icon,
+    .locked-icon {
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      flex: 0 0 auto;
+    }
+
+    .step-icon {
+      position: relative;
+      z-index: 1;
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown));
+      box-shadow: 0 0 0 6px #fffdf8, var(--shadow-soft);
+      color: #fff;
+    }
+
+    .step-card,
+    .checklist,
+    .data-card,
+    .calendar-panel,
+    .locked-month {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-card {
+      border-radius: 20px;
+      padding: 20px;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(245, 197, 24, .72);
+      box-shadow: 0 18px 34px -26px rgba(43, 26, 16, .55);
+      transform: translateY(-1px);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-title {
+      color: var(--brown-deep);
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .step-title span {
+      margin-right: 8px;
+      color: var(--yellow);
+    }
+
+    .time-pill,
+    .small-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      color: var(--brown);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .time-pill {
+      padding: 7px 10px;
+    }
+
+    .small-pill {
+      padding: 6px 10px;
+    }
+
+    .step-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .checklist {
+      border-color: rgba(245, 197, 24, .62);
+      border-radius: 24px;
+      padding: clamp(22px, 4vw, 32px);
+    }
+
+    .checklist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .checklist h3,
+    .calendar-title h3 {
+      margin-top: 7px;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .checklist p:not(.eyebrow) {
+      max-width: 620px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 12px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .access-card {
+      display: flex;
+      min-height: 168px;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, .78);
+      padding: 16px;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .access-card:hover {
+      border-color: rgba(245, 197, 24, .92);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
+    }
+
+    .access-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .access-icon,
+    .deliverable-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--yellow-soft), var(--yellow));
+      color: var(--brown-deep);
+      font-weight: 800;
+    }
+
+    .access-card strong {
+      color: var(--brown-deep);
+      font-size: 15px;
+    }
+
+    .access-card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: auto;
+      color: var(--brown-deep);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: var(--shadow-soft);
+      padding: 6px;
+    }
+
+    .tab-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 54px;
+      border: 0;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--brown-deep);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .tab-button:hover {
+      background: var(--yellow-soft);
+    }
+
+    .tab-button.active {
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown));
+      box-shadow: var(--shadow-soft);
+      color: #fff;
+    }
+
+    .tab-button .lock {
+      margin-left: 8px;
+      opacity: .7;
+    }
+
+    .month-panel {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .month-panel.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .data-card {
+      border-radius: 24px;
+      padding: 20px;
+    }
+
+    .data-card-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .data-card h4 {
+      margin: 8px 0 0;
+      color: var(--brown-deep);
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .data-card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--yellow-soft);
+      color: var(--brown);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: .75;
+    }
+
+    .status-pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .status-pill.info {
+      background: rgba(245, 197, 24, .35);
+      color: var(--brown-deep);
+    }
+
+    .updated-at {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      margin-top: 18px;
+      background: var(--yellow-soft);
+      padding: 8px 12px;
+      color: var(--brown-deep);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .calendar-panel {
+      overflow: hidden;
+      border-radius: 24px;
+    }
+
+    .calendar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 241, 184, .5);
+      padding: 18px 20px;
+    }
+
+    .calendar-title h3 {
+      font-size: 24px;
+    }
+
+    .refresh-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(90, 58, 34, .22);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--brown-deep);
+      cursor: pointer;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .refresh-button:hover {
+      background: var(--yellow-soft);
+      transform: translateY(-1px);
+    }
+
+    .refresh-button:disabled {
+      cursor: wait;
+      opacity: .65;
+      transform: none;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead {
+      background: rgba(255, 241, 184, .34);
+      color: rgba(90, 58, 34, .72);
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+    }
+
+    tbody tr {
+      border-top: 1px solid var(--line);
+      transition: background .2s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 241, 184, .25);
+    }
+
+    .topic {
+      color: var(--brown-deep);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .caption {
+      max-width: 460px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .row-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      color: var(--brown);
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .row-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: .7;
+    }
+
+    .row-status.published {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .row-status.scheduled {
+      background: var(--info-bg);
+      color: var(--info-text);
+    }
+
+    .row-status.production {
+      background: rgba(90, 58, 34, .09);
+      color: var(--brown-deep);
+    }
+
+    .empty {
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      padding: 58px 24px;
+      text-align: center;
+    }
+
+    .empty-icon,
+    .locked-icon {
+      width: 54px;
+      height: 54px;
+      background: var(--yellow-soft);
+      color: var(--brown);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .empty h4 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .empty p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .locked-month {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      padding: 54px 24px;
+      text-align: center;
+    }
+
+    .locked-month::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 241, 184, .52), transparent 44%, rgba(255, 241, 184, .44));
+    }
+
+    .locked-content {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .locked-icon {
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown));
+      color: #fff;
+    }
+
+    .locked-month h3 {
+      font-size: clamp(28px, 5vw, 40px);
+    }
+
+    .locked-month p:not(.eyebrow) {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    footer {
+      margin-top: 76px;
+      border-top: 1px solid var(--line);
+      padding-top: 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer strong {
+      color: var(--brown-deep);
+    }
+
+    .spin {
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (min-width: 640px) {
+      .brand-divider,
+      .live-pill {
+        display: flex;
+      }
+
+      .access-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 760px) {
+      .timeline::before {
+        display: block;
+      }
+
+      .step {
+        padding-bottom: 12px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .access-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      main,
+      .topbar-inner {
+        width: min(100% - 22px, var(--max));
+      }
+
+      .hero {
+        border-radius: 20px;
+      }
+
+      section {
+        margin-top: 48px;
+      }
+
+      .tabs {
+        gap: 5px;
+      }
+
+      .tab-button {
+        min-height: 48px;
+        font-size: 14px;
+      }
+
+      .step {
+        gap: 12px;
+      }
+
+      .step-icon {
+        width: 40px;
+        height: 40px;
+        box-shadow: none;
+      }
+
+      .step-card {
+        padding: 16px;
+      }
+
+      .step-title {
+        font-size: 17px;
+      }
+
+      .calendar-head,
+      th,
+      td {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" aria-label="Boora Digital">
+        <span class="brand-mark">B</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span>
+          <span class="eyebrow">Painel do cliente</span>
+          <span class="brand-title">Baguá Tintas</span>
+        </span>
+      </a>
+      <span class="live-pill"><span class="live-dot"></span>Ao vivo</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="welcome">✦ Bem-vindos</span>
+        <h1>Bem-vindos à parceria Baguá Tintas <span class="accent">&amp;</span> Boora Digital.</h1>
+        <p>Aqui você acompanha cada etapa do nosso trabalho, desde a assinatura do contrato até os conteúdos publicados, métricas e próximos passos. Tudo em um só lugar, em tempo real.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="journey-title">
+      <div class="section-heading">
+        <p class="eyebrow">Nossa jornada</p>
+        <h2 id="journey-title">Como trabalhamos, etapa por etapa</h2>
+        <p>Um processo claro do primeiro dia ao acompanhamento contínuo de resultados.</p>
+      </div>
+
+      <ol class="timeline" id="journey"></ol>
+    </section>
+
+    <section class="checklist" aria-labelledby="access-title">
+      <div class="checklist-top">
+        <div>
+          <p class="eyebrow">Checklist</p>
+          <h3 id="access-title">Acessos &amp; credenciais</h3>
+          <p>Para colocar tudo em movimento, precisamos dos seguintes acessos:</p>
+        </div>
+        <span class="small-pill">Pré-requisito</span>
+      </div>
+      <ul class="access-grid" id="access-grid"></ul>
+    </section>
+
+    <section aria-labelledby="calendar-title">
+      <div class="section-heading">
+        <p class="eyebrow">Cronograma</p>
+        <h2 id="calendar-title">Seu painel mês a mês</h2>
+        <p>Navegue pelos meses do contrato para acompanhar entregáveis e calendário.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Meses do contrato">
+        <button class="tab-button active" type="button" role="tab" aria-selected="true" data-month="junho">Junho</button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-month="julho">Julho <span class="lock">⌕</span></button>
+        <button class="tab-button" type="button" role="tab" aria-selected="false" data-month="agosto">Agosto <span class="lock">⌕</span></button>
+      </div>
+
+      <div class="month-panel active" id="panel-junho" role="tabpanel">
+        <div class="stats-grid">
+          <article class="data-card">
+            <p class="eyebrow">Status do mês</p>
+            <span class="status-pill" id="overall-status">Calendário em produção</span>
+            <p class="updated-at" id="updated-at">Aguardando primeira sincronização</p>
+          </article>
+
+          <article class="data-card">
+            <div class="data-card-row">
+              <div>
+                <p class="eyebrow">Entregável</p>
+                <h4>10 posts mensais</h4>
+                <p>Instagram + Facebook</p>
+              </div>
+              <span class="deliverable-icon">IG</span>
+            </div>
+            <span class="progress-pill" id="posts-progress">0/10</span>
+          </article>
+
+          <article class="data-card">
+            <div class="data-card-row">
+              <div>
+                <p class="eyebrow">Entregável</p>
+                <h4>Verba de anúncio</h4>
+                <p>Facebook Ads</p>
+              </div>
+              <span class="deliverable-icon">AD</span>
+            </div>
+            <span class="progress-pill">R$ 500 - R$ 1.000</span>
+          </article>
+        </div>
+
+        <article class="calendar-panel">
+          <div class="calendar-head">
+            <div class="calendar-title">
+              <p class="eyebrow">Calendário de conteúdo</p>
+              <h3>Junho 2026</h3>
+            </div>
+            <button class="refresh-button" id="refresh" type="button">
+              <span id="refresh-icon">↻</span>
+              Atualizar
+            </button>
+          </div>
+          <div id="calendar-content"></div>
+        </article>
+      </div>
+
+      <div class="month-panel" id="panel-julho" role="tabpanel"></div>
+      <div class="month-panel" id="panel-agosto" role="tabpanel"></div>
+    </section>
+
+    <footer>
+      <p>Contrato vigente · <strong>90 dias</strong> a partir da assinatura · Mensalidade a definir.</p>
+      <p>© <span id="year"></span> Boora Digital · Painel exclusivo Baguá Tintas</p>
+    </footer>
+  </main>
+
+  <script>
+    const SHEET_ID = "1c9P3mefRb_BdydwNOZYAYoFuiL-nMtLKdGnNnJnmLUs";
+    const SHEET_VIEW_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit?usp=sharing`;
+    const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv`;
+    const DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1VMtzYD0u6sMu6J03IEmDsSK7VLoGO7lL?usp=sharing";
+    const REFRESH_INTERVAL_MS = 30000;
+
+    const journeySteps = [
+      ["✍", "Assinatura do contrato", "Ponto de partida", "Formalizamos a parceria e damos início ao planejamento estratégico."],
+      ["▦", "Calendário de conteúdo", "Em até 3 dias úteis", "Enviamos o calendário com datas, temas e formatos do mês."],
+      ["□", "Primeira leva de materiais", "Em até 3 dias úteis", "Posts e anúncios chegam para aprovação: arte, copy e referências."],
+      ["✓", "Agendamento e programação", "Após aprovação", "Conteúdos aprovados são agendados nas redes e campanhas ativadas."],
+      ["◇", "Segunda leva de materiais", "Meio do mês", "Produzimos a segunda parte dos conteúdos, ajustando pela performance."],
+      ["↗", "Reuniões quinzenais", "A cada 15 dias", "Acompanhamos métricas, alinhamentos e próximos movimentos."]
+    ];
+
+    const accesses = [
+      ["IG", "Instagram", "Acesso à conta Business para publicações e anúncios."],
+      ["FB", "Facebook", "Página e gerenciador de negócios para campanhas."],
+      ["GS", "Google Sheets", "Calendário de conteúdo compartilhado em tempo real.", SHEET_VIEW_URL, "Abrir planilha"],
+      ["GD", "Google Drive", "Pasta com artes, vídeos e materiais produzidos.", DRIVE_FOLDER_URL, "Abrir pasta"]
+    ];
+
+    const fallbackRows = [
+      {
+        data: "A definir",
+        tipo: "Planejamento",
+        tema: "Calendário em produção",
+        legenda: "Assim que a planilha pública estiver disponível, os conteúdos aparecerão automaticamente aqui.",
+        status: "Em produção"
+      }
+    ];
+
+    const journeyEl = document.getElementById("journey");
+    const accessGridEl = document.getElementById("access-grid");
+    const calendarContentEl = document.getElementById("calendar-content");
+    const refreshButton = document.getElementById("refresh");
+    const refreshIcon = document.getElementById("refresh-icon");
+    const overallStatusEl = document.getElementById("overall-status");
+    const updatedAtEl = document.getElementById("updated-at");
+    const postsProgressEl = document.getElementById("posts-progress");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    journeyEl.innerHTML = journeySteps.map((step, index) => `
+      <li class="step">
+        <span class="step-icon" aria-hidden="true">${step[0]}</span>
+        <div class="step-card">
+          <div class="step-head">
+            <h3 class="step-title"><span>${String(index + 1).padStart(2, "0")}</span>${step[1]}</h3>
+            <span class="time-pill">◷ ${step[2]}</span>
+          </div>
+          <p>${step[3]}</p>
+        </div>
+      </li>
+    `).join("");
+
+    accessGridEl.innerHTML = accesses.map((item) => {
+      const content = `
+        <div class="access-top">
+          <span class="access-icon" aria-hidden="true">${item[0]}</span>
+          ${item[3] ? "<span aria-hidden='true'>↗</span>" : ""}
+        </div>
+        <div>
+          <strong>${item[1]}</strong>
+          <p>${item[2]}</p>
+        </div>
+        ${item[4] ? `<span class="card-cta">${item[4]} ›</span>` : ""}
+      `;
+
+      if (item[3]) {
+        return `<li><a class="access-card" href="${item[3]}" target="_blank" rel="noopener noreferrer">${content}</a></li>`;
+      }
+
+      return `<li><div class="access-card">${content}</div></li>`;
+    }).join("");
+
+    document.querySelectorAll(".tab-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const month = button.dataset.month;
+        document.querySelectorAll(".tab-button").forEach((tab) => {
+          const active = tab === button;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".month-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${month}`);
+        });
+      });
+    });
+
+    document.getElementById("panel-julho").innerHTML = lockedMonth("Julho");
+    document.getElementById("panel-agosto").innerHTML = lockedMonth("Agosto");
+
+    function lockedMonth(label) {
+      return `
+        <article class="locked-month">
+          <div class="locked-content">
+            <span class="locked-icon" aria-hidden="true">⌕</span>
+            <p class="eyebrow">${label}</p>
+            <h3>Em breve será liberado</h3>
+            <p>Este mês ficará disponível conforme o avanço do contrato. Você será avisado quando o conteúdo de ${label} estiver pronto para acompanhamento.</p>
+            <span class="small-pill">Aguarde ›</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i += 1) {
+        const char = text[i];
+
+        if (inQuotes) {
+          if (char === '"') {
+            if (text[i + 1] === '"') {
+              field += '"';
+              i += 1;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += char;
+          }
+          continue;
+        }
+
+        if (char === '"') {
+          inQuotes = true;
+        } else if (char === ",") {
+          row.push(field);
+          field = "";
+        } else if (char === "\n" || char === "\r") {
+          if (char === "\r" && text[i + 1] === "\n") i += 1;
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += char;
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+
+      return rows.filter((csvRow) => csvRow.some((cell) => cell.trim() !== ""));
+    }
+
+    function parseContentRows(csv) {
+      const rows = parseCSV(csv);
+      if (!rows.length) return [];
+
+      const header = rows[0].map((item) => normalize(item));
+      const findIndex = (name) => header.findIndex((item) => item.includes(name));
+      const indexes = {
+        data: findIndex("data"),
+        tipo: findIndex("tipo"),
+        tema: findIndex("tema"),
+        legenda: findIndex("legenda"),
+        status: findIndex("status")
+      };
+
+      return rows.slice(1).map((row) => ({
+        data: getCell(row, indexes.data),
+        tipo: getCell(row, indexes.tipo),
+        tema: getCell(row, indexes.tema),
+        legenda: getCell(row, indexes.legenda),
+        status: getCell(row, indexes.status)
+      })).filter((row) => Object.values(row).some(Boolean));
+    }
+
+    function normalize(value) {
+      return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .toLowerCase();
+    }
+
+    function getCell(row, index) {
+      return index >= 0 ? String(row[index] || "").trim() : "";
+    }
+
+    function computeOverallStatus(rows) {
+      if (!rows.length) return ["Calendário em produção", "neutral"];
+      const pending = rows.filter((row) => /aprov|pend/i.test(row.status)).length;
+      if (pending > 0) return [`${pending} aguardando aprovação`, "info"];
+      return ["Em execução", "ok"];
+    }
+
+    function rowStatusClass(label) {
+      const value = normalize(label);
+      if (/publica|public/.test(value)) return "published";
+      if (/agend/.test(value)) return "scheduled";
+      if (/produ|criando/.test(value)) return "production";
+      return "";
+    }
+
+    function escapeHTML(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function renderRows(rows) {
+      const [label, tone] = computeOverallStatus(rows);
+      overallStatusEl.textContent = label;
+      overallStatusEl.className = `status-pill ${tone === "ok" ? "ok" : tone === "info" ? "info" : ""}`.trim();
+      postsProgressEl.textContent = `${rows.length}/10`;
+      updatedAtEl.textContent = `Atualizado às ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+
+      if (!rows.length) {
+        calendarContentEl.innerHTML = emptyState("▦", "Calendário em produção", "Em breve os conteúdos do mês começarão a aparecer aqui automaticamente.");
+        return;
+      }
+
+      calendarContentEl.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Tema</th>
+                <th>Legenda</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((row) => `
+                <tr>
+                  <td><strong>${escapeHTML(row.data || "-")}</strong></td>
+                  <td>${escapeHTML(row.tipo || "-")}</td>
+                  <td class="topic">${escapeHTML(row.tema || "-")}</td>
+                  <td class="caption">${escapeHTML(row.legenda || "-")}</td>
+                  <td><span class="row-status ${rowStatusClass(row.status)}">${escapeHTML(row.status || "-")}</span></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function emptyState(icon, title, description) {
+      return `
+        <div class="empty">
+          <span class="empty-icon" aria-hidden="true">${icon}</span>
+          <h4>${title}</h4>
+          <p>${description}</p>
+        </div>
+      `;
+    }
+
+    async function loadCalendar() {
+      refreshButton.disabled = true;
+      refreshIcon.classList.add("spin");
+
+      if (!SHEET_CSV_URL) {
+        calendarContentEl.innerHTML = emptyState("!", "Conecte a planilha do Google Sheets", "O calendário aparecerá aqui automaticamente assim que a URL pública em CSV for configurada.");
+        refreshButton.disabled = false;
+        refreshIcon.classList.remove("spin");
+        return;
+      }
+
+      try {
+        calendarContentEl.innerHTML = emptyState("↻", "Carregando calendário...", "Buscando dados em tempo real do Google Sheets.");
+        const response = await fetch(`${SHEET_CSV_URL}&cacheBust=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`Falha ao carregar planilha (${response.status})`);
+        const csv = await response.text();
+        const rows = parseContentRows(csv);
+        renderRows(rows);
+      } catch (error) {
+        console.warn(error);
+        renderRows(fallbackRows);
+        updatedAtEl.textContent = "Não foi possível sincronizar a planilha agora. Exibindo status inicial.";
+        calendarContentEl.insertAdjacentHTML("afterbegin", `
+          <div style="padding:12px 20px;border-bottom:1px solid var(--line);background:#fff7ed;color:#9a3412;font-size:13px;">
+            Verifique se a planilha está pública para visualização e publicada/exportável em CSV.
+          </div>
+        `);
+      } finally {
+        refreshButton.disabled = false;
+        refreshIcon.classList.remove("spin");
+      }
+    }
+
+    refreshButton.addEventListener("click", loadCalendar);
+    loadCalendar();
+    window.setInterval(loadCalendar, REFRESH_INTERVAL_MS);
+  </script>
+</body>
+</html>
